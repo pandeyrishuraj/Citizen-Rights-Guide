@@ -1,70 +1,125 @@
-# Citizen-Rights Guide — AI-Powered RAG Chatbot
+# ⚖️ Citizen Rights Guide
 
-A Streamlit application that retrieves information from a small knowledge base about India's Right to Information (RTI) framework and consumer rights. It uses Sentence Transformers for embeddings and FAISS for similarity search. An optional Groq API integration can turn retrieved passages into a conversational answer; without an API key, the app displays a source-grounded extractive summary.
+**An AI-Powered Knowledge Assistant for Citizen Rights in India**
 
-> **Important:** This is an educational demonstration, not legal advice. The starter knowledge base is intentionally brief. Verify current law, rules, fees, deadlines and procedures using official sources or a qualified professional.
+Citizen Rights Guide is an AI-powered application designed to help citizens understand their rights related to the Right to Information (RTI) and Consumer Protection in India.
 
-## Features
-- Ask questions about RTI and consumer rights.
-- Retrieval-Augmented Generation (RAG) pipeline.
-- Semantic search using `all-MiniLM-L6-v2` embeddings and FAISS.
-- Displays source titles and references for retrieved content.
-- Upload PDF, TXT and Markdown documents to extend the knowledge base during a session.
-- Optional Groq-powered answer generation.
-- Safe fallback when the knowledge base has insufficient information.
+The application uses document-based question answering to provide relevant information from uploaded documents, making legal information easier to understand and access.
 
-## Tech stack
-Python · Streamlit · Sentence Transformers · FAISS · PyPDF · Groq API (optional)
+## 🚀 Key Features
 
-## Run locally (Windows PowerShell)
+- **AI-Powered Question Answering:** Ask questions about RTI and consumer rights in simple language.
+- **Document Upload:** Upload PDF, TXT, and Markdown files.
+- **Knowledge Base:** Build a knowledge base using uploaded documents.
+- **Document Indexing:** Process and index documents for relevant information retrieval.
+- **Semantic Search:** Find relevant content using sentence embeddings.
+- **Source-Grounded Responses:** Generate answers based on available knowledge base documents.
+- **Interactive Interface:** Simple and user-friendly Streamlit interface.
 
-```powershell
-git clone https://github.com/YOUR_USERNAME/Citizen-Rights-Guide.git
-cd Citizen-Rights-Guide
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env
-streamlit run app.py
-```
+## 🛠️ Tech Stack
 
-The embedding model downloads the first time the app starts. An internet connection is required for that initial download.
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Web application interface |
+| Sentence Transformers | Text embeddings |
+| FAISS | Vector similarity search |
+| PyTorch | Machine learning framework |
+| Hugging Face | Pre-trained model support |
+| PyPDF | PDF document processing |
+| Git & GitHub | Version control |
 
-## Optional LLM setup
-1. Create a Groq API key from the official Groq console.
-2. Put it in `.env` as `GROQ_API_KEY=your_key`.
-3. Restart Streamlit.
-
-Do not commit `.env` or expose API keys. The app works without a key, using a transparent extractive fallback.
-
-## Add documents
-Use the sidebar uploader to add PDF, TXT or Markdown files and click **Index uploaded documents**. Uploaded files are ignored by Git and are indexed in memory for the current application session. For scanned PDFs, OCR is not included; use a text-searchable PDF.
-
-## Project structure
+## 📂 Project Structure
 
 ```text
 Citizen-Rights-Guide/
+│
+├── data/
+│   └── knowledge_base.md
+│
+├── tests/
+│   └── test_chunking.py
+│
 ├── app.py
 ├── rag_engine.py
 ├── requirements.txt
 ├── README.md
-├── .env.example
+├── LICENSE
 ├── .gitignore
-├── data/
-│   └── knowledge_base.md
-└── tests/
-    └── test_chunking.py
+└── .env.example
 ```
 
-## Limitations and next improvements
-- Starter knowledge base is small and must be expanded with current official documents.
-- Uploaded documents are not persisted in the FAISS index between restarts.
-- Scanned PDF OCR, user accounts, multilingual answers and automated legal updates are not implemented.
-- Retrieval relevance depends on document quality and the embedding model.
-- Do not use the output as the sole basis for legal or financial decisions.
+## ⚙️ Installation & Setup
 
-## Official references
-- RTI portal: https://rti.gov.in/
-- Department of Consumer Affairs: https://consumeraffairs.nic.in/
-- National Consumer Helpline: https://consumerhelpline.gov.in/
-- e-Daakhil: https://e-daakhil.nic.in/
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/pandeyrishuraj/Citizen-Rights-Guide.git
+```
+
+### 2. Navigate to Project Directory
+
+```bash
+cd Citizen-Rights-Guide
+```
+
+### 3. Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+Open the following URL in your browser:
+
+```text
+http://localhost:8501
+```
+
+## 📖 How to Use
+
+1. Launch the application.
+2. Upload PDF, TXT, or Markdown documents through the Knowledge Base sidebar.
+3. Click on **Index uploaded documents**.
+4. Enter a question related to RTI or Consumer Rights.
+5. Get relevant information based on the available documents.
+
+## 🎯 Project Objective
+
+The main objective of this project is to make information about citizen rights more accessible through AI-powered document retrieval and question answering.
+
+It aims to simplify access to information related to government services, RTI procedures, and consumer protection.
+
+## ⚠️ Disclaimer
+
+This application is an educational project and does not provide professional legal advice. Users should verify important legal information through official government sources or qualified legal professionals.
+
+## 👨‍💻 Developer
+
+**Rishu Raj Pandey**
+
+- GitHub: [@pandeyrishuraj](https://github.com/pandeyrishuraj)
+- Project: [Citizen Rights Guide](https://github.com/pandeyrishuraj/Citizen-Rights-Guide)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
